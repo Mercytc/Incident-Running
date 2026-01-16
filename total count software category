@@ -1,0 +1,8 @@
+var ga = new GlideAggregate('incident');
+ga.addAggregate('COUNT');
+ga.addQuery('category','software');
+ga.addQuery('active','true');
+ga.query();
+while(ga.next()){
+	gs.print(ga.getAggregate('COUNT'));
+}
